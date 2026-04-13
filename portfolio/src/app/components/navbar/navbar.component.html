@@ -1,0 +1,15 @@
+<header class="navbar">
+  <a class="brand" routerLink="/">Louis MXXM</a>
+
+  <nav class="links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+    <a routerLink="/" fragment="projets">Projets</a>
+    <a routerLink="/profil" routerLinkActive="active">Profil</a>
+    <a routerLink="/cv" routerLinkActive="active">CV</a>
+    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+  </nav>
+
+  <button type="button" class="theme-toggle" (click)="toggleTheme()">
+    {{ isDarkMode ? 'Mode clair' : 'Mode sombre' }}
+  </button>
+</header>

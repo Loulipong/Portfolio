@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-04-13T09:13:07.054Z",
+  "projects": [
+    {
+      "id": "CommandesConsommables",
+      "title": "Commandes Consommables",
+      "description": "Application web de gestion de commandes dans l'atelier",
+      "details": "lorem ipsum",
+      "images": [
+        "assets/projects/CommandesConsommables/Images/1.jpeg",
+        "assets/projects/CommandesConsommables/Images/2.jpg",
+        "assets/projects/CommandesConsommables/Images/3.jpg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<section id="projets" class="carousel-wrap">
+  <div class="carousel-head">
+    <h2>Projets</h2>
+  </div>
+
+  <div class="carousel-stage">
+    <button type="button" class="nav-btn nav-prev" (click)="prev()" aria-label="Projet précédent">❮</button>
+
+    @for (project of visibleProjects; let i = $index; track project.id) {
+      <article class="card" [ngClass]="positionClass(i, visibleProjects.length)" (click)="openModal(project)">
+        <div class="img-placeholder">
+          @if (project.images.length) {
+            <img [src]="project.images[0]" [alt]="project.title" />
+          } @else {
+            <span>Aucune image</span>
+          }
+        </div>
+        <div class="card-body">
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+        </div>
+      </article>
+    }
+
+    <button type="button" class="nav-btn nav-next" (click)="next()" aria-label="Projet suivant">❯</button>
+  </div>
+</section>
+
+@if (selectedProject; as project) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <article class="project-modal" (click)="$event.stopPropagation()">
+      <button type="button" class="close-btn" (click)="closeModal()" aria-label="Fermer">✕</button>
+
+      <div class="modal-hero">
+        @if (project.images.length) {
+          <img [src]="selectedImage" [alt]="project.title" />
+          @if (project.images.length > 1) {
+            <button type="button" class="modal-nav modal-prev" (click)="prevModalImage()" aria-label="Image précédente">❮</button>
+            <button type="button" class="modal-nav modal-next" (click)="nextModalImage()" aria-label="Image suivante">❯</button>
+          }
+        } @else {
+          <span>Aucune image</span>
+        }
+      </div>
+
+      <h3>{{ project.title }}</h3>
+      <p class="modal-sub">{{ project.description }}</p>
+      <p class="modal-text">{{ project.details }}</p>
+
+      @if (project.images.length > 1) {
+        <div class="thumbs">
+          @for (image of project.images; let i = $index; track image) {
+            <button
+              type="button"
+              class="thumb"
+              [class.active]="i === selectedImageIndex"
+              (click)="selectModalImage(i)"
+              [attr.aria-label]="'Afficher image ' + (i + 1)">
+              <img [src]="image" [alt]="project.title + ' - image ' + (i + 1)" />
+            </button>
+          }
+        </div>
+      }
+    </article>
+  </div>
+}

@@ -1,0 +1,22 @@
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+
+  <form>
+    <label>
+      Nom
+      <input type="text" name="name" [(ngModel)]="name" />
+    </label>
+
+    <label>
+      Email
+      <input type="email" name="email" [(ngModel)]="email" />
+    </label>
+
+    <label>
+      Message
+      <textarea name="message" rows="5" [(ngModel)]="message"></textarea>
+    </label>
+
+    <a [href]="mailtoLink">Envoyer</a>
+  </form>
+</section>

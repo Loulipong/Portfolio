@@ -1,0 +1,32 @@
+.cv-page {
+  padding: 1.15rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2rem;
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--text-primary);
+}
+
+a {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  text-decoration: none;
+  padding: 0.72rem 1.05rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #000 35%));
+  color: #fff;
+  font-weight: 600;
+}
+
+iframe {
+  width: 100%;
+  min-height: 70vh;
+  border-radius: 1rem;
+  border: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+}
